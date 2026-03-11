@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gurasa Fast Food Rigasa - Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                        <circle cx="20" cy="20" r="18" fill="#FF6B35"/>
+                        <path d="M12 20C12 15.5817 15.5817 12 20 12C24.4183 12 28 15.5817 28 20" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M15 26C15 22.6863 17.6863 20 21 20C24.3137 20 27 22.6863 27 26" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                    </svg>
+                </div>
+                <span class="brand-name">GURASA</span>
+                <span class="brand-tagline">Rigasa, Kaduna</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-item active" data-section="dashboard">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" rx="1"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1"/>
+                    </svg>
+                    <span>Dashboard</span>
+                </button>
+                
+                <button class="nav-item admin-only" data-section="production" style="display: none;">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z"/>
+                        <path d="M2 17L12 22L22 17"/>
+                        <path d="M2 12L12 17L22 12"/>
+                    </svg>
+                    <span>Record Production</span>
+                </button>
+                
+                <button class="nav-item admin-only" data-section="sales" style="display: none;">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"/>
+                        <circle cx="20" cy="21" r="1"/>
+                        <path d="M1 1H4L4 4H20L20 3"/>
+                        <path d="M6.5 16.5C7.88071 16.5 9 15.3807 9 14C9 12.6193 7.88071 11.5 6.5 11.5C5.11929 11.5 4 12.6193 4 14C4 15.3807 5.11929 16.5 6.5 16.5Z"/>
+                        <path d="M17.5 16.5C18.8807 16.5 20 15.3807 20 14C20 12.6193 18.8807 11.5 17.5 11.5C16.1193 11.5 15 12.6193 15 14C15 15.3807 16.1193 16.5 17.5 16.5Z"/>
+                    </svg>
+                    <span>Record Sales</span>
+                </button>
+                
+                <button class="nav-item admin-only" data-section="expenses" style="display: none;">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2V22"/>
+                        <path d="M17 5H9.5C8.57174 5 7.6815 5.36875 7.02513 6.02513C6.36875 6.6815 6 7.57174 6 8.5C6 9.42826 6.36875 10.3185 7.02513 10.9749C7.6815 11.6313 8.57174 12 9.5 12H14.5C15.4283 12 16.3185 12.3687 16.9749 13.0251C17.6313 13.6815 18 14.5717 18 15.5C18 16.4283 17.6313 17.3185 16.9749 17.9749C16.3185 18.6313 15.4283 19 14.5 19H6"/>
+                    </svg>
+                    <span>Record Expenses</span>
+                </button>
+                
+                <button class="nav-item" data-section="menu">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 3h18v18H3zM3 9h18M9 21V9"/>
+                    </svg>
+                    <span>Menu Gallery</span>
+                </button>
+                
+                <button class="nav-item admin-only" data-section="settings" style="display: none;">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                    <span>Settings</span>
+                </button>
+                
+                <button class="nav-item admin-only" data-section="wallet" style="display: none;">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                        <line x1="1" y1="10" x2="23" y2="10"/>
+                    </svg>
+                    <span>Wallet</span>
+                </button>
+                
+                <button class="nav-item customer-only" data-section="order" style="display: none;">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"/>
+                        <circle cx="20" cy="21" r="1"/>
+                        <path d="M1 1H4L4 4H20L20 3"/>
+                    </svg>
+                    <span>My Order</span>
+                </button>
+                
+                <button class="nav-item customer-only" data-section="wallet" style="display: none;">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                        <line x1="1" y1="10" x2="23" y2="10"/>
+                    </svg>
+                    <span>Wallet</span>
+                </button>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">M</div>
+                    <div class="user-details">
+                        <span class="user-name">Manager</span>
+                        <span class="user-role">Admin</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <h1 class="page-title" id="pageTitle">Dashboard</h1>
+                    <p class="current-date" id="currentDate"></p>
+                </div>
+                <div class="header-right">
+                    <div class="role-selector">
+                        <button class="role-btn" data-role="admin" id="adminRoleBtn">Admin</button>
+                        <button class="role-btn active" data-role="customer" id="customerRoleBtn">Customer</button>
+                    </div>
+                    <div class="search-box">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="M21 21L16.65 16.65"/>
+                        </svg>
+                        <input type="text" placeholder="Search..." class="search-input">
+                    </div>
+                    <button class="notification-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                        <span class="notification-badge">3</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Content Sections -->
+            <div class="content-area">
+                <!-- Dashboard Section -->
+                <section class="section dashboard-section active" id="dashboard">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon production-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2L2 7L12 12L22 7L12 2Z"/>
+                                    <path d="M2 17L12 22L22 17"/>
+                                </svg>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-label">Total Production</span>
+                                <span class="stat-value" id="totalProduction">0</span>
+                                <span class="stat-change positive">+12.5% from last week</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon sales-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="1" x2="12" y2="23"/>
+                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                                </svg>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-label">Total Sales</span>
+                                <span class="stat-value" id="totalSales">₦0</span>
+                                <span class="stat-change positive">+8.2% from last week</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon expenses-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2V22"/>
+                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                                </svg>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-label">Total Expenses</span>
+                                <span class="stat-value" id="totalExpenses">₦0</span>
+                                <span class="stat-change negative">-3.1% from last week</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon profit-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                                    <polyline points="17 6 23 6 23 12"/>
+                                </svg>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-label">Net Profit</span>
+                                <span class="stat-value" id="netProfit">₦0</span>
+                                <span class="stat-change positive">+15.3% from last week</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="charts-row">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Sales Overview</h3>
+                                <select class="chart-filter">
+                                    <option>This Week</option>
+                                    <option>This Month</option>
+                                    <option>This Year</option>
+                                </select>
+                            </div>
+                            <div class="chart-placeholder">
+                                <div class="bar-chart">
+                                    <div class="bar" style="--height: 60%;" data-day="Mon"></div>
+                                    <div class="bar" style="--height: 80%;" data-day="Tue"></div>
+                                    <div class="bar" style="--height: 45%;" data-day="Wed"></div>
+                                    <div class="bar" style="--height: 90%;" data-day="Thu"></div>
+                                    <div class="bar" style="--height: 70%;" data-day="Fri"></div>
+                                    <div class="bar" style="--height: 85%;" data-day="Sat"></div>
+                                    <div class="bar" style="--height: 95%;" data-day="Sun"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Recent Transactions</h3>
+                                <button class="view-all-btn">View All</button>
+                            </div>
+                            <div class="transactions-list" id="recentTransactions">
+                                <!-- Transactions will be populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Production Section -->
+                <section class="section production-section" id="production">
+                    <div class="section-header">
+                        <h2>Record Production</h2>
+                        <p>Track and manage daily food production</p>
+                    </div>
+                    
+                    <div class="form-card">
+                        <form id="productionForm">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="productName">Product Name</label>
+                                    <select id="productName" required>
+                                        <option value="">Select Product</option>
+                                        <option value="Gurasa">Gurasa</option>
+                                        <option value="Tuwo">Tuwo</option>
+                                        <option value="Fura">Fura</option>
+                                        <option value="Kunu">Kunu</option>
+                                        <option value="Fried Rice">Fried Rice</option>
+                                        <option value="Jollof Rice">Jollof Rice</option>
+                                        <option value="Spaghetti">Spaghetti</option>
+                                        <option value="Pepper Sauce">Pepper Sauce</option>
+                                        <option value="Suya Meat">Suya Meat</option>
+                                        <option value="Vegetable Sauce">Vegetable Sauce</option>
+                                        <option value="Bean Stew">Bean Stew</option>
+                                        <option value="Egg Sauce">Egg Sauce</option>
+                                        <option value="Chicken Stew">Chicken Stew</option>
+                                        <option value="Fish Sauce">Fish Sauce</option>
+                                        <option value="Tea">Tea</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="quantity">Quantity Produced</label>
+                                    <input type="number" id="quantity" min="1" placeholder="Enter quantity" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="productionDate">Production Date</label>
+                                    <input type="date" id="productionDate" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="shift">Production Shift</label>
+                                    <select id="shift" required>
+                                        <option value="">Select Shift</option>
+                                        <option value="Morning">Morning (6AM - 2PM)</option>
+                                        <option value="Afternoon">Afternoon (2PM - 10PM)</option>
+                                        <option value="Night">Night (10PM - 6AM)</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group full-width">
+                                    <label for="productionNotes">Notes</label>
+                                    <textarea id="productionNotes" rows="3" placeholder="Any additional notes..."></textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="reset" class="btn btn-secondary">Clear</button>
+                                <button type="submit" class="btn btn-primary">Record Production</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="records-card">
+                        <div class="records-header">
+                            <h3>Production Records</h3>
+                            <div class="records-filter">
+                                <input type="date" id="productionFilterDate" class="filter-input">
+                            </div>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Product</th>
+                                        <th>Quantity</th>
+                                        <th>Shift</th>
+                                        <th>Recorded By</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="productionTableBody">
+                                    <!-- Production records will be populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sales Section -->
+                <section class="section sales-section" id="sales">
+                    <div class="section-header">
+                        <h2>Record Sales</h2>
+                        <p>Track daily sales and transactions</p>
+                    </div>
+                    
+                    <div class="form-card">
+                        <form id="salesForm">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="saleProduct">Product</label>
+                                    <select id="saleProduct" required>
+                                        <option value="">Select Product</option>
+                                        <option value="Gurasa">Gurasa</option>
+                                        <option value="Tuwo">Tuwo</option>
+                                        <option value="Fura">Fura</option>
+                                        <option value="Kunu">Kunu</option>
+                                        <option value="Fried Rice">Fried Rice</option>
+                                        <option value="Jollof Rice">Jollof Rice</option>
+                                        <option value="Spaghetti">Spaghetti</option>
+                                        <option value="Pepper Sauce">Pepper Sauce</option>
+                                        <option value="Suya Beef">Suya Beef</option>
+                                        <option value="Suya Chicken">Suya Chicken</option>
+                                        <option value="Suya Liver">Suya Liver</option>
+                                        <option value="Suya Shaki">Suya Shaki</option>
+                                        <option value="Vegetable Sauce">Vegetable Sauce</option>
+                                        <option value="Bean Stew">Bean Stew</option>
+                                        <option value="Egg Sauce">Egg Sauce</option>
+                                        <option value="Chicken Stew">Chicken Stew</option>
+                                        <option value="Fish Sauce">Fish Sauce</option>
+                                        <option value="Tea">Tea</option>
+                                        <option value="Chicken">Chicken</option>
+                                        <option value="Fish">Fish</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="saleQuantity">Quantity Sold</label>
+                                    <input type="number" id="saleQuantity" min="1" placeholder="Enter quantity" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="unitPrice">Unit Price (₦)</label>
+                                    <input type="number" id="unitPrice" min="0" step="0.01" placeholder="Enter price" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="saleDate">Sale Date</label>
+                                    <input type="date" id="saleDate" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="paymentMethod">Payment Method</label>
+                                    <select id="paymentMethod" required>
+                                        <option value="">Select Method</option>
+                                        <option value="Cash">Cash</option>
+                                        <option value="Transfer">Bank Transfer</option>
+                                        <option value="POS">POS</option>
+                                        <option value="Credit">Credit</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="customerName">Customer Name (Optional)</label>
+                                    <input type="text" id="customerName" placeholder="Enter customer name">
+                                </div>
+                                
+                                <div class="form-group full-width">
+                                    <label for="saleNotes">Notes</label>
+                                    <textarea id="saleNotes" rows="3" placeholder="Any additional notes..."></textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="form-summary">
+                                <div class="summary-row">
+                                    <span>Total Amount:</span>
+                                    <span class="summary-value" id="saleTotal">₦0.00</span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="reset" class="btn btn-secondary">Clear</button>
+                                <button type="submit" class="btn btn-primary">Record Sale</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="records-card">
+                        <div class="records-header">
+                            <h3>Sales Records</h3>
+                            <div class="records-actions">
+                                <input type="date" id="salesFilterDate" class="filter-input">
+                                <button class="btn btn-outline" id="exportSalesBtn">Export</button>
+                            </div>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Product</th>
+                                        <th>Qty</th>
+                                        <th>Unit Price</th>
+                                        <th>Total</th>
+                                        <th>Payment</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="salesTableBody">
+                                    <!-- Sales records will be populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Expenses Section -->
+                <section class="section expenses-section" id="expenses">
+                    <div class="section-header">
+                        <h2>Record Expenses</h2>
+                        <p>Track all business expenses and costs</p>
+                    </div>
+                    
+                    <div class="form-card">
+                        <form id="expensesForm">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="expenseCategory">Expense Category</label>
+                                    <select id="expenseCategory" required>
+                                        <option value="">Select Category</option>
+                                        <option value="Raw Materials">Raw Materials</option>
+                                        <option value="Utilities">Utilities</option>
+                                        <option value="Staff Salary">Staff Salary</option>
+                                        <option value="Rent">Rent</option>
+                                        <option value="Transport">Transport</option>
+                                        <option value="Maintenance">Maintenance</option>
+                                        <option value="Marketing">Marketing</option>
+                                        <option value="Equipment">Equipment</option>
+                                        <option value="Packaging">Packaging</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="expenseAmount">Amount (₦)</label>
+                                    <input type="number" id="expenseAmount" min="0" step="0.01" placeholder="Enter amount" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="expenseDate">Date</label>
+                                    <input type="date" id="expenseDate" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="vendorName">Vendor/Supplier</label>
+                                    <input type="text" id="vendorName" placeholder="Enter vendor name">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="expensePaymentMethod">Payment Method</label>
+                                    <select id="expensePaymentMethod" required>
+                                        <option value="">Select Method</option>
+                                        <option value="Cash">Cash</option>
+                                        <option value="Transfer">Bank Transfer</option>
+                                        <option value="POS">POS</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group full-width">
+                                    <label for="expenseDescription">Description</label>
+                                    <textarea id="expenseDescription" rows="3" placeholder="Describe the expense..."></textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="reset" class="btn btn-secondary">Clear</button>
+                                <button type="submit" class="btn btn-primary">Record Expense</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="expense-summary">
+                        <div class="expense-category-card">
+                            <h4>Expenses by Category</h4>
+                            <div class="category-bars" id="expenseCategoryBars">
+                                <!-- Category bars will be populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="records-card">
+                        <div class="records-header">
+                            <h3>Expense Records</h3>
+                            <div class="records-actions">
+                                <input type="date" id="expensesFilterDate" class="filter-input">
+                                <button class="btn btn-outline" id="exportExpensesBtn">Export</button>
+                            </div>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Category</th>
+                                        <th>Description</th>
+                                        <th>Vendor</th>
+                                        <th>Amount</th>
+                                        <th>Payment</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="expensesTableBody">
+                                    <!-- Expense records will be populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Menu Gallery Section -->
+                <section class="section menu-section" id="menu">
+                    <div class="section-header">
+                        <h2>Our Menu Gallery</h2>
+                        <p>Delicious sauces and accompaniments for your Gurasa</p>
+                    </div>
+                    
+                    <div class="menu-grid">
+                        <!-- Pepper Sauce -->
+                        <div class="menu-card">
+                            <div class="menu-image">
+                                <svg viewBox="0 0 200 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="200" height="150" rx="12" fill="#FF6B35"/>
+                                    <circle cx="70" cy="80" r="30" fill="#DC2626"/>
+                                    <circle cx="130" cy="70" r="25" fill="#EF4444"/>
+                                    <circle cx="100" cy="100" r="20" fill="#B91C1C"/>
+                                    <circle cx="85" cy="60" r="8" fill="#F97316"/>
+                                    <path d="M60 40L70 55L65 50Z" fill="#16A34A"/>
+                                    <path d="M130 35L140 50L135 45Z" fill="#16A34A"/>
+                                </svg>
+                            </div>
+                            <div class="menu-content">
+                                <h3>Pepper Sauce</h3>
+                                <p class="menu-description">A spicy tomato-pepper sauce commonly used with street gurasa</p>
+                                <div class="menu-ingredients">
+                                    <span class="ingredient-tag">Pepper</span>
+                                    <span class="ingredient-tag">Tomato</span>
+                                    <span class="ingredient-tag">Onion</span>
+                                    <span class="ingredient-tag">Oil</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Suya Meat -->
+                        <div class="menu-card">
+                            <div class="menu-image">
+                                <svg viewBox="0 0 200 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="200" height="150" rx="12" fill="#92400E"/>
+                                    <path d="M50 90 L60 60 L80 75 L100 50 L120 70 L140 55 L150 85" stroke="#FCD34D" stroke-width="4" fill="none" stroke-linecap="round"/>
+                                    <circle cx="70" cy="70" r="5" fill="#F97316"/>
+                                    <circle cx="110" cy="60" r="4" fill="#F97316"/>
+                                    <circle cx="130" cy="75" r="6" fill="#F97316"/>
+                                    <circle cx="90" cy="80" r="4" fill="#F97316"/>
+                                    <ellipse cx="100" cy="110" rx="40" ry="15" fill="#B45309" opacity="0.5"/>
+                                </svg>
+                            </div>
+                            <div class="menu-content">
+                                <h3>Suya Meat</h3>
+                                <p class="menu-description">Spicy grilled meat - the most popular accompaniment for gurasa</p>
+                                <div class="menu-ingredients">
+                                    <span class="ingredient-tag">Beef Suya</span>
+                                    <span class="ingredient-tag">Chicken Suya</span>
+                                    <span class="ingredient-tag">Liver Suya</span>
+                                    <span class="ingredient-tag">Shaki</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Vegetable Sauce -->
+                        <div class="menu-card">
+                            <div class="menu-image">
+                                <svg viewBox="0 0 200 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="200" height="150" rx="12" fill="#22C55E"/>
+                                    <ellipse cx="60" cy="80" rx="25" ry="35" fill="#86EFAC" transform="rotate(-20 60 80)"/>
+                                    <ellipse cx="100" cy="75" rx="22" ry="32" fill="#4ADE80" transform="rotate(10 100 75)"/>
+                                    <ellipse cx="140" cy="85" rx="20" ry="30" fill="#6EE7B7" transform="rotate(-15 140 85)"/>
+                                    <rect x="70" y="50" width="30" height="8" rx="4" fill="#F97316" transform="rotate(20 70 50)"/>
+                                    <rect x="115" y="55" width="25" height="6" rx="3" fill="#EF4444" transform="rotate(-15 115 55)"/>
+                                    <circle cx="50" cy="70" r="5" fill="#DC2626"/>
+                                    <circle cx="150" cy="65" r="4" fill="#EF4444"/>
+                                </svg>
+                            </div>
+                            <div class="menu-content">
+                                <h3>Vegetable Sauce</h3>
+                                <p class="menu-description">Light and fresh vegetables mixed with pepper sauce</p>
+                                <div class="menu-ingredients">
+                                    <span class="ingredient-tag">Cabbage</span>
+                                    <span class="ingredient-tag">Carrot</span>
+                                    <span class="ingredient-tag">Lettuce</span>
+                                    <span class="ingredient-tag">Onion</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Bean Stew -->
+                        <div class="menu-card">
+                            <div class="menu-image">
+                                <svg viewBox="0 0 200 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="200" height="150" rx="12" fill="#7C2D12"/>
+                                    <ellipse cx="70" cy="90" rx="15" ry="10" fill="#5A2D0C"/>
+                                    <ellipse cx="100" cy="85" rx="12" ry="8" fill="#4A2409"/>
+                                    <ellipse cx="130" cy="95" rx="14" ry="9" fill="#5A2D0C"/>
+                                    <ellipse cx="85" cy="100" rx="10" ry="7" fill="#4A2409"/>
+                                    <ellipse cx="115" cy="105" rx="11" ry="8" fill="#5A2D0C"/>
+                                    <circle cx="60" cy="70" r="4" fill="#DC2626" opacity="0.6"/>
+                                    <circle cx="90" cy="65" r="3" fill="#F97316" opacity="0.5"/>
+                                    <circle cx="120" cy="72" r="4" fill="#DC2626" opacity="0.6"/>
+                                    <circle cx="145" cy="68" r="3" fill="#F97316" opacity="0.5"/>
+                                </svg>
+                            </div>
+                            <div class="menu-content">
+                                <h3>Bean Stew</h3>
+                                <p class="menu-description">Protein-rich bean stew - perfect for breakfast gurasa</p>
+                                <div class="menu-ingredients">
+                                    <span class="ingredient-tag">Beans</span>
+                                    <span class="ingredient-tag">Palm Oil</span>
+                                    <span class="ingredient-tag">Tomato</span>
+                                    <span class="ingredient-tag">Spices</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Egg Sauce -->
+                        <div class="menu-card">
+                            <div class="menu-image">
+                                <svg viewBox="0 0 200 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="200" height="150" rx="12" fill="#FDE047"/>
+                                    <circle cx="100" cy="80" r="35" fill="#FEF08A"/>
+                                    <circle cx="100" cy="80" r="28" fill="#FDE047"/>
+                                    <circle cx="100" cy="80" r="20" fill="#FACC15"/>
+                                    <circle cx="100" cy="80" r="12" fill="#EAB308"/>
+                                    <ellipse cx="70" cy="90" rx="8" ry="5" fill="#F97316"/>
+                                    <ellipse cx="130" cy="85" rx="6" ry="4" fill="#EF4444"/>
+                                    <circle cx="85" cy="100" r="3" fill="#22C55E"/>
+                                    <circle cx="115" cy="95" r="2" fill="#DC2626"/>
+                                </svg>
+                            </div>
+                            <div class="menu-content">
+                                <h3>Egg Sauce</h3>
+                                <p class="menu-description">Fried egg mixed with pepper and onion - great for breakfast</p>
+                                <div class="menu-ingredients">
+                                    <span class="ingredient-tag">Egg</span>
+                                    <span class="ingredient-tag">Pepper</span>
+                                    <span class="ingredient-tag">Onion</span>
+                                    <span class="ingredient-tag">Tomato</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Chicken Stew -->
+                        <div class="menu-card">
+                            <div class="menu-image">
+                                <svg viewBox="0 0 200 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="200" height="150" rx="12" fill="#B45309"/>
+                                    <ellipse cx="80" cy="80" rx="25" ry="18" fill="#92400E"/>
+                                    <ellipse cx="120" cy="75" rx="22" ry="16" fill="#78350F"/>
+                                    <ellipse cx="100" cy="95" rx="30" ry="20" fill="#92400E"/>
+                                    <path d="M60 70 L70 60 L75 70 L65 75 Z" fill="#FDE047"/>
+                                    <path d="M130 65 L140 55 L145 65 L135 70 Z" fill="#FDE047"/>
+                                    <circle cx="70" cy="85" r="3" fill="#DC2626"/>
+                                    <circle cx="140" cy="80" r="3" fill="#DC2626"/>
+                                </svg>
+                            </div>
+                            <div class="menu-content">
+                                <h3>Chicken Stew</h3>
+                                <p class="menu-description">Rich and flavorful chicken cooked in pepper stew</p>
+                                <div class="menu-ingredients">
+                                    <span class="ingredient-tag">Chicken</span>
+                                    <span class="ingredient-tag">Tomato</span>
+                                    <span class="ingredient-tag">Pepper</span>
+                                    <span class="ingredient-tag">Onion</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Fish Sauce -->
+                        <div class="menu-card">
+                            <div class="menu-image">
+                                <svg viewBox="0 0 200 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="200" height="150" rx="12" fill="#1E3A5F"/>
+                                    <path d="M40 75 Q70 50 100 75 Q130 100 160 75 L150 85 Q120 110 100 85 Q80 60 50 85 Z" fill="#60A5FA"/>
+                                    <circle cx="55" cy="72" r="3" fill="#1E3A5F"/>
+                                    <path d="M155 70 L170 60 L170 80 Z" fill="#3B82F6"/>
+                                    <line x1="80" y1="75" x2="110" y2="75" stroke="#1E40AF" stroke-width="1"/>
+                                    <line x1="85" y1="80" x2="105" y2="80" stroke="#1E40AF" stroke-width="1"/>
+                                    <ellipse cx="100" cy="100" rx="25" ry="10" fill="#DC2626" opacity="0.7"/>
+                                </svg>
+                            </div>
+                            <div class="menu-content">
+                                <h3>Fish Sauce</h3>
+                                <p class="menu-description">Fresh fish cooked in spicy pepper stew</p>
+                                <div class="menu-ingredients">
+                                    <span class="ingredient-tag">Mackerel</span>
+                                    <span class="ingredient-tag">Smoked Fish</span>
+                                    <span class="ingredient-tag">Pepper</span>
+                                    <span class="ingredient-tag">Tomato</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Tea -->
+                        <div class="menu-card">
+                            <div class="menu-image">
+                                <svg viewBox="0 0 200 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="200" height="150" rx="12" fill="#FEF3C7"/>
+                                    <path d="M60 50 L60 100 Q60 115 80 115 L140 115 Q160 115 160 100 L160 50 Z" fill="#FDE68A"/>
+                                    <path d="M60 50 L60 100 Q60 115 80 115 L140 115 Q160 115 160 100 L160 50 Z" stroke="#D97706" stroke-width="3" fill="none"/>
+                                    <path d="M160 60 L175 50 L175 80 L160 70" stroke="#D97706" stroke-width="3" fill="none" stroke-linecap="round"/>
+                                    <ellipse cx="110" cy="85" rx="40" ry="25" fill="#92400E" opacity="0.3"/>
+                                    <ellipse cx="110" cy="80" rx="35" ry="20" fill="#78350F"/>
+                                    <circle cx="95" cy="75" r="3" fill="#FEF3C7"/>
+                                    <circle cx="110" cy="72" r="2" fill="#FEF3C7"/>
+                                    <circle cx="125" cy="78" r="2" fill="#FEF3C7"/>
+                                    <path d="M90 95 Q100 100 110 95 Q120 90 130 95" stroke="#FEF3C7" stroke-width="2" fill="none"/>
+                                </svg>
+                            </div>
+                            <div class="menu-content">
+                                <h3>Tea</h3>
+                                <p class="menu-description">Warm tea - the perfect breakfast combination with gurasa</p>
+                                <div class="menu-ingredients">
+                                    <span class="ingredient-tag">Tea</span>
+                                    <span class="ingredient-tag">Milk</span>
+                                    <span class="ingredient-tag">Sugar</span>
+                                    <span class="ingredient-tag">Hot Water</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Customer Order Section -->
+                <section class="section order-section" id="order" style="display: none;">
+                    <div class="section-header">
+                        <h2>Order Food</h2>
+                        <p>Browse our menu and place your order</p>
+                    </div>
+                    
+                    <!-- Waiting Time Display -->
+                    <div class="waiting-time-card" id="waitingTimeCard" style="display: none;">
+                        <div class="waiting-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                        </div>
+                        <div class="waiting-info">
+                            <h3>Your Order Status</h3>
+                            <p>Estimated waiting time: <span id="estimatedTime">15-20</span> minutes</p>
+                            <div class="order-status">
+                                <span class="status-dot" id="orderStatusDot"></span>
+                                <span id="orderStatusText">Preparing...</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="order-grid">
+                        <div class="order-menu-card">
+                            <h3>Our Gurasa Menu - Click to Order</h3>
+                            <div class="order-products-grid" id="orderProductsGrid">
+                                <!-- Gurasa Menu Items -->
+                                <div class="menu-item" data-product="Gurasa with Sauce" data-price="600">
+                                    <div class="menu-item-image">
+                                        <svg viewBox="0 0 100 100" fill="none">
+                                            <circle cx="50" cy="50" r="40" fill="#f4a460"/>
+                                            <circle cx="50" cy="50" r="30" fill="#8b4513"/>
+                                            <circle cx="50" cy="50" r="20" fill="#d2691e"/>
+                                        </svg>
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Gurasa with Sauce</h4>
+                                        <p class="menu-item-desc">Fresh Gurasa with pepper sauce</p>
+                                        <span class="menu-item-price">₦600</span>
+                                    </div>
+                                    <button class="add-to-cart-btn">Add to Order</button>
+                                </div>
+                                
+                                <div class="menu-item" data-product="Gurasa without Sauce" data-price="500">
+                                    <div class="menu-item-image">
+                                        <svg viewBox="0 0 100 100" fill="none">
+                                            <circle cx="50" cy="50" r="40" fill="#f4a460"/>
+                                            <circle cx="50" cy="50" r="30" fill="#deb887"/>
+                                            <circle cx="50" cy="50" r="20" fill="#d2b48c"/>
+                                        </svg>
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Gurasa without Sauce</h4>
+                                        <p class="menu-item-desc">Plain Gurasa without sauce</p>
+                                        <span class="menu-item-price">₦500</span>
+                                    </div>
+                                    <button class="add-to-cart-btn">Add to Order</button>
+                                </div>
+                                
+                                <div class="menu-item" data-product="Gurasa + Suya Beef" data-price="1100">
+                                    <div class="menu-item-image">
+                                        <svg viewBox="0 0 100 100" fill="none">
+                                            <circle cx="50" cy="50" r="40" fill="#f4a460"/>
+                                            <rect x="25" y="20" width="50" height="60" rx="5" fill="#8b0000"/>
+                                            <circle cx="35" cy="35" r="3" fill="#ff6347"/>
+                                            <circle cx="50" cy="30" r="3" fill="#ff6347"/>
+                                            <circle cx="65" cy="35" r="3" fill="#ff6347"/>
+                                        </svg>
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Gurasa + Suya Beef</h4>
+                                        <p class="menu-item-desc">Gurasa with spicy suya beef</p>
+                                        <span class="menu-item-price">₦1,100</span>
+                                    </div>
+                                    <button class="add-to-cart-btn">Add to Order</button>
+                                </div>
+                                
+                                <div class="menu-item" data-product="Gurasa + Suya Chicken" data-price="1000">
+                                    <div class="menu-item-image">
+                                        <svg viewBox="0 0 100 100" fill="none">
+                                            <circle cx="50" cy="50" r="40" fill="#f4a460"/>
+                                            <ellipse cx="50" cy="45" rx="25" ry="20" fill="#b8860b"/>
+                                            <circle cx="40" cy="40" r="3" fill="#ffd700"/>
+                                            <circle cx="60" cy="40" r="3" fill="#ffd700"/>
+                                        </svg>
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Gurasa + Suya Chicken</h4>
+                                        <p class="menu-item-desc">Gurasa with spicy suya chicken</p>
+                                        <span class="menu-item-price">₦1,000</span>
+                                    </div>
+                                    <button class="add-to-cart-btn">Add to Order</button>
+                                </div>
+                                
+                                <div class="menu-item" data-product="Gurasa + Suya Shaki" data-price="900">
+                                    <div class="menu-item-image">
+                                        <svg viewBox="0 0 100 100" fill="none">
+                                            <circle cx="50" cy="50" r="40" fill="#f4a460"/>
+                                            <ellipse cx="50" cy="50" rx="25" ry="15" fill="#cd853f"/>
+                                            <line x1="30" y1="50" x2="70" y2="50" stroke="#8b4513" stroke-width="2"/>
+                                        </svg>
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Gurasa + Suya Shaki</h4>
+                                        <p class="menu-item-desc">Gurasa with tripe suya</p>
+                                        <span class="menu-item-price">₦900</span>
+                                    </div>
+                                    <button class="add-to-cart-btn">Add to Order</button>
+                                </div>
+                                
+                                <div class="menu-item" data-product="Gurasa + Egg Sauce" data-price="700">
+                                    <div class="menu-item-image">
+                                        <svg viewBox="0 0 100 100" fill="none">
+                                            <circle cx="50" cy="50" r="40" fill="#f4a460"/>
+                                            <ellipse cx="50" cy="50" rx="25" ry="20" fill="#ffd700"/>
+                                            <circle cx="50" cy="50" r="8" fill="#fff8dc"/>
+                                        </svg>
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Gurasa + Egg Sauce</h4>
+                                        <p class="menu-item-desc">Gurasa with scrambled egg</p>
+                                        <span class="menu-item-price">₦700</span>
+                                    </div>
+                                    <button class="add-to-cart-btn">Add to Order</button>
+                                </div>
+                                
+                                <div class="menu-item" data-product="Extra Pepper Sauce" data-price="150">
+                                    <div class="menu-item-image">
+                                        <svg viewBox="0 0 100 100" fill="none">
+                                            <circle cx="50" cy="50" r="35" fill="#dc143c"/>
+                                            <path d="M50 20 L50 35" stroke="#228b22" stroke-width="3"/>
+                                            <ellipse cx="50" cy="50" rx="20" ry="15" fill="#ff4500"/>
+                                        </svg>
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Extra Pepper Sauce</h4>
+                                        <p class="menu-item-desc">Additional pepper sauce</p>
+                                        <span class="menu-item-price">₦150</span>
+                                    </div>
+                                    <button class="add-to-cart-btn">Add to Order</button>
+                                </div>
+                                
+                                <div class="menu-item" data-product="Suya Beef Only" data-price="800">
+                                    <div class="menu-item-image">
+                                        <svg viewBox="0 0 100 100" fill="none">
+                                            <rect x="20" y="30" width="60" height="40" rx="5" fill="#8b0000"/>
+                                            <circle cx="35" cy="40" r="3" fill="#ff6347"/>
+                                            <circle cx="50" cy="35" r="3" fill="#ff6347"/>
+                                            <circle cx="65" cy="40" r="3" fill="#ff6347"/>
+                                            <circle cx="45" cy="55" r="3" fill="#ff6347"/>
+                                        </svg>
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Suya Beef Only</h4>
+                                        <p class="menu-item-desc">Spicy grilled beef</p>
+                                        <span class="menu-item-price">₦800</span>
+                                    </div>
+                                    <button class="add-to-cart-btn">Add to Order</button>
+                                </div>
+                                
+                                <div class="menu-item" data-product="Suya Chicken Only" data-price="700">
+                                    <div class="menu-item-image">
+                                        <svg viewBox="0 0 100 100" fill="none">
+                                            <ellipse cx="50" cy="50" rx="30" ry="25" fill="#b8860b"/>
+                                            <circle cx="40" cy="45" r="3" fill="#ffd700"/>
+                                            <circle cx="60" cy="45" r="3" fill="#ffd700"/>
+                                            <circle cx="50" cy="60" r="3" fill="#ffd700"/>
+                                        </svg>
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Suya Chicken Only</h4>
+                                        <p class="menu-item-desc">Spicy grilled chicken</p>
+                                        <span class="menu-item-price">₦700</span>
+                                    </div>
+                                    <button class="add-to-cart-btn">Add to Order</button>
+                                </div>
+                                
+                                <div class="menu-item" data-product="Tea" data-price="200">
+                                    <div class="menu-item-image">
+                                        <svg viewBox="0 0 100 100" fill="none">
+                                            <path d="M25 30 L25 70 Q25 85 50 85 Q75 85 75 70 L75 30 Z" fill="#87ceeb"/>
+                                            <ellipse cx="50" cy="30" rx="25" ry="8" fill="#deb887"/>
+                                            <line x1="75" y1="45" x2="90" y2="40" stroke="#8b4513" stroke-width="3"/>
+                                        </svg>
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Tea</h4>
+                                        <p class="menu-item-desc">Hot tea drink</p>
+                                        <span class="menu-item-price">₦200</span>
+                                    </div>
+                                    <button class="add-to-cart-btn">Add to Order</button>
+                                </div>
+                                
+                                <div class="menu-item" data-product="Kunu" data-price="250">
+                                    <div class="menu-item-image">
+                                        <svg viewBox="0 0 100 100" fill="none">
+                                            <path d="M25 25 L25 70 Q25 90 50 90 Q75 90 75 70 L75 25 Z" fill="#d2b48c"/>
+                                            <ellipse cx="50" cy="25" rx="25" ry="10" fill="#8b4513"/>
+                                            <text x="50" y="60" text-anchor="middle" fill="#5d4037" font-size="12">KUNU</text>
+                                        </svg>
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Kunu</h4>
+                                        <p class="menu-item-desc">Hausa millet drink</p>
+                                        <span class="menu-item-price">₦250</span>
+                                    </div>
+                                    <button class="add-to-cart-btn">Add to Order</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="order-cart-card">
+                            <h3>Your Order</h3>
+                            <div class="order-items" id="orderItems">
+                                <p class="empty-cart">Your cart is empty</p>
+                            </div>
+                            <div class="order-summary">
+                                <div class="summary-row">
+                                    <span>Subtotal</span>
+                                    <span id="cartSubtotal">₦0</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Service Fee</span>
+                                    <span id="cartFee">₦100</span>
+                                </div>
+                                <div class="summary-row total">
+                                    <span>Total</span>
+                                    <span id="cartTotal">₦100</span>
+                                </div>
+                            </div>
+                            <form id="orderForm">
+                                <div class="form-group">
+                                    <label for="customerName">Your Name</label>
+                                    <input type="text" id="customerName" placeholder="Enter your name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="customerPhone">Phone Number</label>
+                                    <input type="tel" id="customerPhone" placeholder="Enter phone number" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Gurasa Options</label>
+                                    <div class="gurasa-options">
+                                        <label class="gurasa-option">
+                                            <input type="radio" name="gurasaType" value="with_sauce" checked>
+                                            <span class="option-content">
+                                                <span class="option-name">With Sauce</span>
+                                                <span class="option-price">+₦100</span>
+                                            </span>
+                                        </label>
+                                        <label class="gurasa-option">
+                                            <input type="radio" name="gurasaType" value="without_sauce">
+                                            <span class="option-content">
+                                                <span class="option-name">Without Sauce</span>
+                                                <span class="option-price">Regular</span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="paymentMethod">Payment Method</label>
+                                    <select id="orderPaymentMethod" required>
+                                        <option value="wallet">Wallet (Pay from my wallet)</option>
+                                        <option value="cash">Cash on Delivery</option>
+                                        <option value="transfer">Bank Transfer</option>
+                                    </select>
+                                </div>
+                                <div class="wallet-balance-display" id="walletBalanceDisplay">
+                                    <span>Wallet Balance: </span>
+                                    <strong id="orderWalletBalance">₦0</strong>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-full" id="placeOrderBtn">
+                                    Place Order
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <!-- Order History -->
+                    <div class="order-history-card">
+                        <h3>My Order History</h3>
+                        <div class="order-history-list" id="orderHistoryList">
+                            <!-- Orders will be loaded by JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section class="section settings-section" id="settings">
+                    <div class="section-header">
+                        <h2>Admin Settings</h2>
+                        <p>Manage product prices and images (Admin Only)</p>
+                    </div>
+                    
+                    <!-- Admin Panel (Always visible for Admin) -->
+                    <div class="admin-panel" id="adminPanel">
+                        <div class="admin-header">
+                            <div class="admin-info">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                                <span>Logged in as Admin</span>
+                            </div>
+                        </div>
+                    
+                    <div class="settings-grid">
+                        <!-- Add New Product -->
+                        <div class="settings-card">
+                            <div class="settings-card-header">
+                                <h3>Add New Product</h3>
+                            </div>
+                            <form id="productForm" class="settings-form">
+                                <div class="form-group">
+                                    <label for="newProductName">Product Name</label>
+                                    <input type="text" id="newProductName" placeholder="Enter product name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="newProductPrice">Selling Price (₦)</label>
+                                    <input type="number" id="newProductPrice" min="0" step="0.01" placeholder="0.00" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="newProductCategory">Category</label>
+                                    <select id="newProductCategory" required>
+                                        <option value="">Select Category</option>
+                                        <option value="Food">Food</option>
+                                        <option value="Sauce">Sauce</option>
+                                        <option value="Drink">Drink</option>
+                                        <option value="Protein">Protein</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="newProductImage">Product Image</label>
+                                    <div class="image-upload-area">
+                                        <input type="file" id="newProductImage" accept="image/*" class="image-input">
+                                        <div class="image-preview" id="imagePreview">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                                <circle cx="8.5" cy="8.5" r="1.5"/>
+                                                <polyline points="21 15 16 10 5 21"/>
+                                            </svg>
+                                            <span>Click to upload image</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Add Product</button>
+                            </form>
+                        </div>
+                        
+                        <!-- Product Price List -->
+                        <div class="settings-card">
+                            <div class="settings-card-header">
+                                <h3>Product Price List</h3>
+                                <button class="btn btn-outline btn-sm" id="refreshPricesBtn">Refresh</button>
+                            </div>
+                            <div class="product-price-list" id="productPriceList">
+                                <!-- Product prices will be populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                    </div><!-- End Admin Panel -->
+                    
+                    <!-- Receipt Print Section -->
+                    <div class="receipt-section">
+                        <div class="section-header">
+                            <h2>Print Receipt</h2>
+                            <p>Generate and print payment receipts</p>
+                        </div>
+                        
+                        <div class="receipt-generator">
+                            <form id="receiptForm">
+                                <div class="receipt-form-grid">
+                                    <div class="form-group">
+                                        <label for="receiptCustomer">Customer Name</label>
+                                        <input type="text" id="receiptCustomer" placeholder="Customer name (optional)">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="receiptItems">Number of Items</label>
+                                        <input type="number" id="receiptItems" min="1" value="1" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="receiptTotal">Total Amount (₦)</label>
+                                        <input type="number" id="receiptTotal" min="0" step="0.01" placeholder="0.00" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="receiptPayment">Payment Method</label>
+                                        <select id="receiptPayment">
+                                            <option value="Cash">Cash</option>
+                                            <option value="Transfer">Bank Transfer</option>
+                                            <option value="POS">POS</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                                        <polyline points="6 9 6 2 18 2 18 9"/>
+                                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                                        <rect x="6" y="14" width="12" height="8"/>
+                                    </svg>
+                                    Generate & Print Receipt
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Wallet Section -->
+                <section class="section wallet-section" id="wallet">
+                    <div class="section-header">
+                        <h2>My Wallet</h2>
+                        <p>Manage your wallet and payments</p>
+                    </div>
+                    
+                    <div class="wallet-grid">
+                        <!-- Wallet Balance Card -->
+                        <div class="wallet-card">
+                            <div class="wallet-balance-header">
+                                <div class="wallet-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                                        <line x1="1" y1="10" x2="23" y2="10"/>
+                                    </svg>
+                                </div>
+                                <span>Available Balance</span>
+                            </div>
+                            <div class="wallet-balance-amount" id="walletBalance">₦0.00</div>
+                            <div class="wallet-account-info">
+                                <div class="account-label">Account Number</div>
+                                <div class="account-number" id="walletAccountNumber">2084****6789</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Quick Actions -->
+                        <div class="wallet-actions-card">
+                            <h3>Quick Actions</h3>
+                            <div class="wallet-actions">
+                                <button class="wallet-action-btn" id="depositBtn">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="12" y1="19" x2="12" y2="5"/>
+                                        <polyline points="5 12 12 5 19 12"/>
+                                    </svg>
+                                    <span>Deposit</span>
+                                </button>
+                                <button class="wallet-action-btn" id="withdrawBtn">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="12" y1="5" x2="12" y2="19"/>
+                                        <polyline points="19 12 12 19 5 12"/>
+                                    </svg>
+                                    <span>Withdraw</span>
+                                </button>
+                                <button class="wallet-action-btn" id="transferBtn">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="17 1 21 5 17 9"/>
+                                        <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                                        <polyline points="7 23 3 19 7 15"/>
+                                        <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                                    </svg>
+                                    <span>Transfer</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Deposit Modal -->
+                    <div class="modal" id="depositModal">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h3>Deposit Money</h3>
+                                <button class="modal-close" onclick="closeModal('depositModal')">&times;</button>
+                            </div>
+                            <div class="modal-body">
+                                <form id="depositForm">
+                                    <div class="form-group">
+                                        <label>Select Payment Method</label>
+                                        <div class="payment-methods">
+                                            <label class="payment-method">
+                                                <input type="radio" name="payment" value="bank" checked>
+                                                <div class="payment-option">
+                                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                        <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                                                        <line x1="1" y1="10" x2="23" y2="10"/>
+                                                    </svg>
+                                                    <span>Bank Transfer</span>
+                                                </div>
+                                            </label>
+                                            <label class="payment-method">
+                                                <input type="radio" name="payment" value="card">
+                                                <div class="payment-option">
+                                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                        <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                                                        <line x1="1" y1="10" x2="23" y2="10"/>
+                                                    </svg>
+                                                    <span>Debit Card</span>
+                                                </div>
+                                            </label>
+                                            <label class="payment-method">
+                                                <input type="radio" name="payment" value="ussd">
+                                                <div class="payment-option">
+                                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                        <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                                                        <line x1="12" y1="18" x2="12" y2="18"/>
+                                                    </svg>
+                                                    <span>*901# USSD</span>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="depositAmount">Amount (₦)</label>
+                                        <input type="number" id="depositAmount" min="100" step="100" placeholder="Enter amount" required>
+                                    </div>
+                                    <div class="bank-details" id="bankDetails">
+                                        <h4>Bank Transfer Details</h4>
+                                        <div class="detail-row">
+                                            <span>Bank Name:</span>
+                                            <strong>Guaranty Trust Bank (GTBank)</strong>
+                                        </div>
+                                        <div class="detail-row">
+                                            <span>Account Name:</span>
+                                            <strong>GURASA FAST FOOD</strong>
+                                        </div>
+                                        <div class="detail-row">
+                                            <span>Account Number:</span>
+                                            <strong>2084123456</strong>
+                                            <button type="button" class="copy-btn" onclick="copyToClipboard('2084123456')">Copy</button>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary btn-full">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                        Confirm Deposit
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Withdraw Modal -->
+                    <div class="modal" id="withdrawModal">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h3>Withdraw Money</h3>
+                                <button class="modal-close" onclick="closeModal('withdrawModal')">&times;</button>
+                            </div>
+                            <div class="modal-body">
+                                <form id="withdrawForm">
+                                    <div class="form-group">
+                                        <label for="withdrawAmount">Amount (₦)</label>
+                                        <input type="number" id="withdrawAmount" min="100" step="100" placeholder="Enter amount" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="bankName">Bank Name</label>
+                                        <select id="bankName" required>
+                                            <option value="">Select Bank</option>
+                                            <option value="GTBank">Guaranty Trust Bank (GTBank)</option>
+                                            <option value="First Bank">First Bank</option>
+                                            <option value="Zenith Bank">Zenith Bank</option>
+                                            <option value="Access Bank">Access Bank</option>
+                                            <option value="UBA">UBA</option>
+                                            <option value="Fidelity">Fidelity Bank</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="accountNumber">Account Number</label>
+                                        <input type="text" id="accountNumber" maxlength="10" placeholder="10-digit account number" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="accountName">Account Name</label>
+                                        <input type="text" id="accountName" placeholder="Account holder name" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary btn-full">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                        Withdraw Funds
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Transfer Modal -->
+                    <div class="modal" id="transferModal">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h3>Transfer to Wallet</h3>
+                                <button class="modal-close" onclick="closeModal('transferModal')">&times;</button>
+                            </div>
+                            <div class="modal-body">
+                                <form id="transferForm">
+                                    <div class="form-group">
+                                        <label for="transferAmount">Amount (₦)</label>
+                                        <input type="number" id="transferAmount" min="100" step="100" placeholder="Enter amount" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="recipientWallet">Recipient Wallet ID</label>
+                                        <input type="text" id="recipientWallet" placeholder="e.g., GURASA-1234-5678" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="transferNote">Note (Optional)</label>
+                                        <input type="text" id="transferNote" placeholder="Add a note">
+                                    </div>
+                                    <button type="submit" class="btn btn-primary btn-full">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                                            <polyline points="17 1 21 5 17 9"/>
+                                            <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                                        </svg>
+                                        Transfer Now
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Transaction History -->
+                    <div class="wallet-history">
+                        <div class="wallet-history-header">
+                            <h3>Transaction History</h3>
+                            <div class="wallet-filter">
+                                <select id="walletFilter">
+                                    <option value="all">All Transactions</option>
+                                    <option value="deposit">Deposits</option>
+                                    <option value="withdrawal">Withdrawals</option>
+                                    <option value="payment">Payments</option>
+                                    <option value="transfer">Transfers</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="wallet-transactions" id="walletTransactions">
+                            <!-- Transactions will be populated by JS -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"/>
+            </svg>
+        </div>
+        <div class="toast-message" id="toastMessage">Success!</div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
