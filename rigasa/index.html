@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gurasa Fast Food - Rigasa, Kaduna | Best Northern Nigerian Cuisine</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="payment-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🍛</span>
+                <span class="logo-text">GURASA</span>
+                <span class="logo-tagline">Fast Food</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#menu" class="nav-link">Menu</a></li>
+                <li><a href="#deals" class="nav-link">Deals</a></li>
+                <li><a href="#locations" class="nav-link">Locations</a></li>
+                <li><a href="#wallet" class="nav-link">Wallet</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+                <button class="cart-btn" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </button>
+                <button class="login-btn" onclick="window.location.href='login.html'">
+                    <i class="fas fa-user"></i> Login
+                </button>
+                <button class="order-btn" onclick="startOrder()">Order Now</button>
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul class="mobile-nav-menu">
+            <li><a href="#home" class="mobile-nav-link" onclick="toggleMobileMenu()">Home</a></li>
+            <li><a href="#menu" class="mobile-nav-link" onclick="toggleMobileMenu()">Menu</a></li>
+            <li><a href="#deals" class="mobile-nav-link" onclick="toggleMobileMenu()">Deals</a></li>
+            <li><a href="#locations" class="mobile-nav-link" onclick="toggleMobileMenu()">Locations</a></li>
+            <li><a href="#wallet" class="mobile-nav-link" onclick="toggleMobileMenu()">Wallet</a></li>
+            <li><a href="#about" class="mobile-nav-link" onclick="toggleMobileMenu()">About</a></li>
+            <li><a href="#contact" class="mobile-nav-link" onclick="toggleMobileMenu()">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Welcome to <span class="highlight">Gurasa Fast Food</span></h1>
+            <p class="hero-subtitle">The Best Northern Nigerian Cuisine in Rigasa, Kaduna</p>
+            <p class="hero-description">Experience the authentic taste of Northern Nigeria with our freshly prepared dishes made from traditional recipes passed down through generations.</p>
+            <div class="hero-buttons">
+                <button class="primary-btn" onclick="startOrder()">Order Now <i class="fas fa-arrow-right"></i></button>
+                <button class="secondary-btn" onclick="scrollToMenu()">View Menu</button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">10K+</span>
+                    <span class="stat-label">Happy Customers</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Menu Items</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">15+</span>
+                    <span class="stat-label">Years Experience</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&h=600&fit=crop" alt="Northern Nigerian Food">
+        </div>
+    </section>
+
+    <!-- Search Modal -->
+    <div class="search-modal" id="searchModal">
+        <div class="search-container">
+            <input type="text" placeholder="Search for your favorite dishes..." id="searchInput">
+            <button class="close-search" onclick="closeSearch()"><i class="fas fa-times"></i></button>
+        </div>
+    </div>
+
+    <!-- Menu Section -->
+    <section class="menu-section" id="menu">
+        <div class="section-header">
+            <h2>Our <span class="highlight">Menu</span></h2>
+            <p>Discover the authentic taste of Northern Nigeria</p>
+        </div>
+        
+        <div class="menu-tabs">
+            <button class="menu-tab active" data-category="all">All</button>
+            <button class="menu-tab" data-category="soups">Soups & Stews</button>
+            <button class="menu-tab" data-category="rice">Rice Dishes</button>
+            <button class="menu-tab" data-category="grilled">Grilled & BBQ</button>
+            <button class="menu-tab" data-category="drinks">Drinks</button>
+            <button class="menu-tab" data-category="snacks">Snacks</button>
+        </div>
+
+        <div class="menu-grid">
+            <!-- Soups & Stews -->
+            <div class="menu-item" data-category="soups">
+                <div class="menu-item-image">
+                    <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=300&h=200&fit=crop" alt="Miyan Kuka">
+                    <span class="menu-badge">Popular</span>
+                </div>
+                <div class="menu-item-content">
+                    <h3>Miyan Kuka</h3>
+                    <p>Traditional baobab leaf soup served with tuwo or fura</p>
+                    <div class="menu-item-footer">
+                        <span class="price">₦1,500</span>
+                        <button class="add-btn" onclick="addToCart('Miyan Kuka', 1500)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="soups">
+                <div class="menu-item-image">
+                    <img src="https://images.unsplash.com/photo-1548943487-a2e4e43b4853?w=300&h=200&fit=crop" alt="Miyan Tatashe">
+                </div>
+                <div class="menu-item-content">
+                    <h3>Miyan Tatashe</h3>
+                    <p>Fresh pepper soup with tomatoes and herbs</p>
+                    <div class="menu-item-footer">
+                        <span class="price">₦1,200</span>
+                        <button class="add-btn" onclick="addToCart('Miyan Tatashe', 1200)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="soups">
+                <div class="menu-item-image">
+                    <img src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=300&h=200&fit=crop" alt="Miyan Ganye">
+                    <span class="menu-badge">Chef's Special</span>
+                </div>
+                <div class="menu-item-content">
+                    <h3>Miyan Ganye</h3>
+                    <p>Spinach and leaf soup with groundnut paste</p>
+                    <div class="menu-item-footer">
+                        <span class="price">₦1,400</span>
+                        <button class="add-btn" onclick="addToCart('Miyan Ganye', 1400)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="soups">
+                <div class="menu-item-image">
+                    <img src="https://images.unsplash.com/photo-1541518763669-27fef04b14ea?w=300&h=200&fit=crop" alt="Miyan Kubewa">
+                </div>
+                <div class="menu-item-content">
+                    <h3>Miyan Kubewa</h3>
+                    <p>Okra soup with dried fish and stockfish</p>
+                    <div class="menu-item-footer">
+                        <span class="price">₦1,300</span>
+                        <button class="add-btn" onclick="addToCart('Miyan Kubewa', 1300)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rice Dishes -->
+            <div class="menu-item" data-category="rice">
+                <div class="menu-item-image">
+                    <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=300&h=200&fit=crop" alt="Jollof Rice">
+                    <span class="menu-badge">Best Seller</span>
+                </div>
+                <div class="menu-item-content">
+                    <h3>Jollof Rice</h3>
+                    <p>One-pot tomato rice with chicken or beef</p>
+                    <div class="menu-item-footer">
+                        <span class="price">₦1,800</span>
+                        <button class="add-btn" onclick="addToCart('Jollof Rice', 1800)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="rice">
+                <div class="menu-item-image">
+                    <img src="https://images.unsplash.com/photo-1626804475297-411dbe16543c?w=300&h=200&fit=crop" alt="Fried Rice">
+                </div>
+                <div class="menu-item-content">
+                    <h3>Fried Rice</h3>
+                    <p>Stir-fried rice with vegetables and protein</p>
+                    <div class="menu-item-footer">
+                        <span class="price">₦1,700</span>
+                        <button class="add-btn" onclick="addToCart('Fried Rice', 1700)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="rice">
+                <div class="menu-item-image">
+                    <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=300&h=200&fit=crop" alt="Tuwo Shinkafa">
+                    <span class="menu-badge">Traditional</span>
+                </div>
+                <div class="menu-item-content">
+                    <h3>Tuwo Shinkafa</h3>
+                    <p>Milled rice served with miyan kuka or miyan taushe</p>
+                    <div class="menu-item-footer">
+                        <span class="price">₦1,600</span>
+                        <button class="add-btn" onclick="addToCart('Tuwo Shinkafa', 1600)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="rice">
+                <div class="menu-item-image">
+                    <img src="https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?w=300&h=200&fit=crop" alt="Coconut Rice">
+                </div>
+                <div class="menu-item-content">
+                    <h3>Coconut Rice</h3>
+                    <p>Fragrant rice cooked in coconut milk</p>
+                    <div class="menu-item-footer">
+                        <span class="price">₦2,000</span>
+                        <button class="add-btn" onclick="addToCart('Coconut Rice', 2000)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="rice">
+                <div class="menu-item-image">
+                    <img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=300&h=200&fit=crop" alt="White Rice & Stew">
+                </div>
+                <div class="menu-item-content">
+                    <h3>White Rice & Stew</h3>
+                    <p>Steamed rice with tomato stew and proteins</p>
+                    <div class="menu-item-footer">
+                        <span class="price">₦1,500</span>
+                        <button class="add-btn" onclick="addToCart('White Rice & Stew', 1500)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grilled & BBQ -->
+            <div class="menu-item" data-category="grilled">
+                <div class="menu-item-image">
+                    <img src="https://images.unsplash.com/photo-1529694157872-4e0c0f3b238b?w=300&h=200&fit=crop" alt="Suya">
+                    <span class="menu-badge">Signature</span>
+                </div>
+                <div class="menu-item-content">
+                    <h3>Suya (Special)</h3>
+                    <p>Spiced grilled beef with onions and peppers</p>
+                    <div class="menu-item-footer">
+                        <span class="price">₦2,500</span>
+                        <button class="add-btn" onclick="addToCart('Suya Special', 2500)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="grilled">
+                <div class="menu-item-image">
+                    <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=300&h=200&fit=crop" alt="Kilishi">
+                </div>
+                <div class="menu-item-content">
+                    <h3>Kilishi</h3>
+                    <p>Thinly sliced, spiced and dried beef</p>
+                    <div class="menu-item-footer">
+                        <span class="price">₦3,000</span>
+                        <button class="add-btn" onclick="addToCart('Kilishi', 3000)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="grilled">
+                <div class="menu-item-image">
+                    <img src="https://images.unsplash.com/photo-1562967914-608f82629710?w=300&h=200&fit=crop" alt="Whole Grilled Chicken">
+                    <span class="menu-badge">Family Pack</span>
+                </div>
+                <div class="menu-item-content">
+                    <h3>Whole Grilled Chicken</h3>
+                    <p>Seasoned and grilled whole chicken</p>
+                    <div class="menu-item-footer">
+                        <span class="price">₦5,500</span>
+                        <button class="add-btn" onclick="addToCart('Whole Grilled Chicken', 5500)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="grilled">
+                <div class="menu-item-image">
+                    <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=300&h=200&fit=crop" alt="Fish Suya">
+                </div>
+                <div class="menu-item-content">
+                    <h3>Fish Suya</h3>
+                    <p>Grilled fish with suya spices</p>
+                    <div class="menu-item-footer">
+                        <span class="price">₦2,800</span>
+                        <button class="add-btn" onclick="addToCart('Fish Suya', 2800)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="grilled">
+                <div class="menu-item-image">
+                    <img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=300&h=200&fit=crop" alt="Battered Chicken">
+                </div>
+                <div class="menu-item-content">
+                    <h3>Battered Chicken</h3>
+                    <p>Crispy fried chicken wings</p>
+                    <div class="menu-item-footer">
+                        <span class="price">₦1,800</span>
+                        <button class="add-btn" onclick="addToCart('Battered Chicken', 1800)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Drinks -->
+            <div class="menu-item" data-category="drinks">
+                <div class="menu-item-image">
+                    <img src="https://images.unsplash.com/photo-1525385133512-2f3bdd039054?w=300&h=200&fit=crop" alt="Fura da Nono">
+                    <span class="menu-badge">Traditional</span>
+                </div>
+                <div class="menu-item-content">
+                    <h3>Fura da Nono</h3>
+                    <p>Millet balls in fermented milk</p>
+                    <div class="menu-item-footer">
+                        <span class="price">₦800</span>
+                        <button class="add-btn" onclick="addToCart('Fura da Nono', 800)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="drinks">
+                <div class="menu-item-image">
+                    <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=300&h=200&fit=crop" alt="Zobo">
+                </div>
+                <div class="menu-item-content">
+                    <h3>Zobo Drink</h3>
+                    <p>Hibiscus flower drink with ginger</p>
+                    <div class="menu-item-footer">
+                        <span class="price">₦500</span>
+                        <button class="add-btn" onclick="addToCart('Zobo Drink', 500)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="drinks">
+                <div class="menu-item-image">
+                    <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=300&h=200&fit=crop" alt="Kunu">
+                </div>
+                <div class="menu-item-content">
+                    <h3>Kunu (Aya)</h3>
+                    <p>Groundnut milk drink</p>
+                    <div class="menu-item-footer">
+                        <span class="price">₦600</span>
+                        <button class="add-btn" onclick="addToCart('Kunu Aya', 600)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="drinks">
+                <div class="menu-item-image">
+                    <img src="https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=300&h=200&fit=crop" alt="Chapman">
+                </div>
+                <div class="menu-item-content">
+                    <h3>Chapman</h3>
+                    <p>Mixed fruit cocktail drink</p>
+                    <div class="menu-item-footer">
+                        <span class="price">₦1,200</span>
+                        <button class="add-btn" onclick="addToCart('Chapman', 1200)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Snacks -->
+            <div class="menu-item" data-category="snacks">
+                <div class="menu-item-image">
+                    <img src="https://images.unsplash.com/photo-1601055903647-ddf1ee9701b7?w=300&h=200&fit=crop" alt="Chin Chin">
+                </div>
+                <div class="menu-item-content">
+                    <h3>Chin Chin</h3>
+                    <p>Crunchy fried dough snack</p>
+                    <div class="menu-item-footer">
+                        <span class="price">₦500</span>
+                        <button class="add-btn" onclick="addToCart('Chin Chin', 500)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="snacks">
+                <div class="menu-item-image">
+                    <img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=300&h=200&fit=crop" alt="Meat Pie">
+                </div>
+                <div class="menu-item-content">
+                    <h3>Meat Pie</h3>
+                    <p>Savory pastry with minced meat filling</p>
+                    <div class="menu-item-footer">
+                        <span class="price">₦800</span>
+                        <button class="add-btn" onclick="addToCart('Meat Pie', 800)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="snacks">
+                <div class="menu-item-image">
+                    <img src="https://images.unsplash.com/photo-1615447006760-3e3095a366c1?w=300&h=200&fit=crop" alt="Egg Roll">
+                </div>
+                <div class="menu-item-content">
+                    <h3>Egg Roll</h3>
+                    <p>Bread wrapped around boiled egg</p>
+                    <div class="menu-item-footer">
+                        <span class="price">₦600</span>
+                        <button class="add-btn" onclick="addToCart('Egg Roll', 600)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="snacks">
+                <div class="menu-item-image">
+                    <img src="https://images.unsplash.com/photo-1601055903647-ddf1ee9701b7?w=300&h=200&fit=crop" alt="Samosa">
+                </div>
+                <div class="menu-item-content">
+                    <h3>Samosa</h3>
+                    <p>Triangular pastry with spiced filling</p>
+                    <div class="menu-item-footer">
+                        <span class="price">₦500</span>
+                        <button class="add-btn" onclick="addToCart('Samosa', 500)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="snacks">
+                <div class="menu-item-image">
+                    <img src="https://images.unsplash.com/photo-1626804475297-411dbe16543c?w=300&h=200&fit=crop" alt="Dambu">
+                </div>
+                <div class="menu-item-content">
+                    <h3>Dambu</h3>
+                    <p>Dried meat strips (Northern specialty)</p>
+                    <div class="menu-item-footer">
+                        <span class="price">₦1,500</span>
+                        <button class="add-btn" onclick="addToCart('Dambu', 1500)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="snacks">
+                <div class="menu-item-image">
+                    <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=300&h=200&fit=crop" alt=" roasted maize">
+                </div>
+                <div class="menu-item-content">
+                    <h3>Masara</h3>
+                    <p>Roasted maize (Local snack)</p>
+                    <div class="menu-item-footer">
+                        <span class="price">₦300</span>
+                        <button class="add-btn" onclick="addToCart('Masara', 300)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deals Section -->
+    <section class="deals-section" id="deals">
+        <div class="section-header">
+            <h2>Special <span class="highlight">Deals</span></h2>
+            <p>Great offers for you and your family</p>
+        </div>
+        
+        <div class="deals-grid">
+            <div class="deal-card">
+                <div class="deal-badge">50% OFF</div>
+                <h3>Family Combo</h3>
+                <p>Jollof Rice + 2 Suya + 2 Zobo</p>
+                <div class="deal-price">
+                    <span class="original-price">₦8,000</span>
+                    <span class="discount-price">₦4,000</span>
+                </div>
+                <button class="deal-btn" onclick="addToCart('Family Combo', 4000)">Order Now</button>
+            </div>
+
+            <div class="deal-card featured">
+                <div class="deal-badge">30% OFF</div>
+                <h3>Suya Special</h3>
+                <p>2 Suya + 1 Fura da Nono</p>
+                <div class="deal-price">
+                    <span class="original-price">₦5,800</span>
+                    <span class="discount-price">₦4,060</span>
+                </div>
+                <button class="deal-btn" onclick="addToCart('Suya Special', 4060)">Order Now</button>
+            </div>
+
+            <div class="deal-card">
+                <div class="deal-badge">25% OFF</div>
+                <h3>Student Meal</h3>
+                <p>Fried Rice + Chicken + Drink</p>
+                <div class="deal-price">
+                    <span class="original-price">₦3,000</span>
+                    <span class="discount-price">₦2,250</span>
+                </div>
+                <button class="deal-btn" onclick="addToCart('Student Meal', 2250)">Order Now</button>
+            </div>
+
+            <div class="deal-card">
+                <div class="deal-badge">40% OFF</div>
+                <h3>Grill Night</h3>
+                <p>Grilled Chicken + Suya + Drinks</p>
+                <div class="deal-price">
+                    <span class="original-price">₦10,000</span>
+                    <span class="discount-price">₦6,000</span>
+                </div>
+                <button class="deal-btn" onclick="addToCart('Grill Night', 6000)">Order Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Locations Section -->
+    <section class="locations-section" id="locations">
+        <div class="section-header">
+            <h2>Our <span class="highlight">Locations</span></h2>
+            <p>Find us near you in Kaduna</p>
+        </div>
+        
+        <div class="locations-grid">
+            <div class="location-card">
+                <div class="location-icon">
+                    <i class="fas fa-store"></i>
+                </div>
+                <h3>Rigasa Main Branch</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Main Market Road, Rigasa, Kaduna</p>
+                <p><i class="fas fa-clock"></i> Open: 7:00 AM - 10:00 PM</p>
+                <p><i class="fas fa-phone"></i> +234 803 123 4567</p>
+                <button class="location-btn" onclick="openLocation('Rigasa')">View on Map</button>
+            </div>
+
+            <div class="location-card">
+                <div class="location-icon">
+                    <i class="fas fa-store"></i>
+                </div>
+                <h3>Kaduna Central</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Ahmadu Bello Way, Kaduna</p>
+                <p><i class="fas fa-clock"></i> Open: 8:00 AM - 11:00 PM</p>
+                <p><i class="fas fa-phone"></i> +234 803 234 5678</p>
+                <button class="location-btn" onclick="openLocation('Central')">View on Map</button>
+            </div>
+
+            <div class="location-card">
+                <div class="location-icon">
+                    <i class="fas fa-store"></i>
+                </div>
+                <h3>Zaria Express</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Sabon Gari, Zaria</p>
+                <p><i class="fas fa-clock"></i> Open: 7:00 AM - 9:00 PM</p>
+                <p><i class="fas fa-phone"></i> +234 803 345 6789</p>
+                <button class="location-btn" onclick="openLocation('Zaria')">View on Map</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="about-content">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=500&h=400&fit=crop" alt="About Gurasa">
+            </div>
+            <div class="about-text">
+                <h2>About <span class="highlight">Gurasa Fast Food</span></h2>
+                <p>Welcome to Gurasa Fast Food, the premier destination for authentic Northern Nigerian cuisine in Rigasa, Kaduna. Since our establishment, we have been committed to preserving and sharing the rich culinary heritage of Northern Nigeria.</p>
+                <p>Our dishes are prepared with the finest local ingredients and traditional recipes that have been passed down through generations. From the aromatic Jollof rice to the spicy Suya, every dish is crafted with love and authenticity.</p>
+                <div class="about-features">
+                    <div class="feature">
+                        <i class="fas fa-leaf"></i>
+                        <span>Fresh Ingredients</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-heart"></i>
+                        <span>Made with Love</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-truck"></i>
+                        <span>Fast Delivery</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-star"></i>
+                        <span>Premium Quality</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="section-header">
+            <h2>Contact <span class="highlight">Us</span></h2>
+            <p>We'd love to hear from you</p>
+        </div>
+        
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h4>Address</h4>
+                        <p>Main Market Road, Rigasa, Kaduna, Nigeria</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h4>Phone</h4>
+                        <p>+234 803 123 4567</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h4>Email</h4>
+                        <p>info@gurasafastfood.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h4>Hours</h4>
+                        <p>Mon-Sun: 7:00 AM - 10:00 PM</p>
+                    </div>
+                </div>
+            </div>
+            
+            <form class="contact-form" onsubmit="submitForm(event)">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <input type="tel" placeholder="Your Phone">
+                <textarea placeholder="Your Message" rows="5" required></textarea>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <span class="logo-icon">🍛</span>
+                    <span class="logo-text">GURASA</span>
+                </div>
+                <p>The best Northern Nigerian cuisine in Rigasa, Kaduna. Bringing authentic local flavors to your table since 2010.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#deals">Deals</a></li>
+                    <li><a href="#locations">Locations</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="admin.html" target="_blank">Admin Panel</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Menu Categories</h4>
+                <ul>
+                    <li><a href="#menu">Soups & Stews</a></li>
+                    <li><a href="#menu">Rice Dishes</a></li>
+                    <li><a href="#menu">Grilled & BBQ</a></li>
+                    <li><a href="#menu">Drinks</a></li>
+                    <li><a href="#menu">Snacks</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Newsletter</h4>
+                <p>Subscribe to get special offers and updates</p>
+                <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                    <input type="email" placeholder="Enter your email">
+                    <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 Gurasa Fast Food. All Rights Reserved.</p>
+            <p>Designed with <i class="fas fa-heart"></i> in Kaduna</p>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Order</h3>
+            <button class="close-cart" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+                <i class="fas fa-shopping-basket"></i>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">₦0</span>
+            </div>
+            <button class="checkout-btn" onclick="proceedToPayment()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Wallet Section -->
+    <div class="wallet-section" id="wallet">
+        <div class="wallet-header">
+            <h2>My <span class="highlight">Wallet</span></h2>
+            <button class="add-wallet-btn" onclick="openAddMoneyModal()"><i class="fas fa-plus"></i> Add Money</button>
+        </div>
+        <div class="wallet-card-main">
+            <div class="wallet-balance-display">
+                <span class="wallet-label">Available Balance</span>
+                <span class="wallet-amount" id="walletBalance">₦0</span>
+            </div>
+            <div class="wallet-actions-main">
+                <button class="wallet-action-btn" onclick="openAddMoneyModal()"><i class="fas fa-plus-circle"></i> Add Money</button>
+                <button class="wallet-action-btn" onclick="showWalletHistory()"><i class="fas fa-history"></i> History</button>
+            </div>
+        </div>
+    </div>
+    <div class="order-modal" id="orderModal">
+        <div class="order-modal-content">
+            <button class="close-order" onclick="closeOrderModal()"><i class="fas fa-times"></i></button>
+            <h2>Start Your Order</h2>
+            <div class="order-options">
+                <div class="order-option" onclick="selectOrderType('delivery')">
+                    <i class="fas fa-motorcycle"></i>
+                    <h3>Delivery</h3>
+                    <p>Get it delivered to your door</p>
+                </div>
+                <div class="order-option" onclick="selectOrderType('pickup')">
+                    <i class="fas fa-store"></i>
+                    <h3>Pickup</h3>
+                    <p>Pick up at nearest branch</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Methods Modal -->
+    <div class="payment-modal" id="paymentModal">
+        <div class="payment-modal-content">
+            <button class="close-payment" onclick="closePaymentModal()"><i class="fas fa-times"></i></button>
+            <h2>Complete Your Order</h2>
+            
+            <!-- Order Type Selection -->
+            <div class="order-type-selection">
+                <h3>Select Order Type</h3>
+                <div class="order-type-options">
+                    <div class="order-type-card active" onclick="selectOrderTypePayment('delivery')" id="deliveryOption">
+                        <i class="fas fa-motorcycle"></i>
+                        <span>Delivery</span>
+                        <small>₦500 fee</small>
+                    </div>
+                    <div class="order-type-card" onclick="selectOrderTypePayment('pickup')" id="pickupOption">
+                        <i class="fas fa-store"></i>
+                        <span>Pickup</span>
+                        <small>Free</small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cart Items Preview -->
+            <div class="cart-preview">
+                <h3>Your Order (<span id="paymentItemCount">0</span> items)</h3>
+                <div id="paymentCartItems"></div>
+            </div>
+            
+            <h3 style="margin-top: 20px;">Select Payment Method</h3>
+            <div class="payment-options">
+                <div class="payment-option-card" onclick="selectPayment('wallet')">
+                    <i class="fas fa-wallet"></i>
+                    <h3>Wallet</h3>
+                    <p>Pay from your wallet balance</p>
+                    <span class="wallet-balance-mini" id="paymentWalletBalance">₦0</span>
+                </div>
+                <div class="payment-option-card" onclick="selectPayment('online')">
+                    <i class="fas fa-credit-card"></i>
+                    <h3>Online Payment</h3>
+                    <p>Pay with card or bank transfer</p>
+                </div>
+                <div class="payment-option-card" onclick="selectPayment('cash')">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <h3>Cash</h3>
+                    <p>Pay with cash on delivery</p>
+                </div>
+                <div class="payment-option-card" onclick="selectPayment('delivery')">
+                    <i class="fas fa-motorcycle"></i>
+                    <h3>Pay on Delivery</h3>
+                    <p>Pay when you receive your order</p>
+                </div>
+            </div>
+            <div class="payment-summary" id="paymentSummary">
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="paymentSubtotal">₦0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery Fee</span>
+                    <span id="paymentDeliveryFee">₦500</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span id="paymentTotal">₦0</span>
+                </div>
+                <button class="confirm-payment-btn" onclick="confirmPayment()">Pay Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Money Modal -->
+    <div class="add-money-modal" id="addMoneyModal">
+        <div class="add-money-content">
+            <button class="close-add-money" onclick="closeAddMoneyModal()"><i class="fas fa-times"></i></button>
+            <h2>Add Money to Wallet</h2>
+            <div class="quick-amounts">
+                <button onclick="setAmount(1000)">₦1,000</button>
+                <button onclick="setAmount(2000)">₦2,000</button>
+                <button onclick="setAmount(5000)">₦5,000</button>
+                <button onclick="setAmount(10000)">₦10,000</button>
+            </div>
+            <div class="form-group">
+                <label>Amount</label>
+                <input type="number" id="addAmount" placeholder="Enter amount" min="100">
+            </div>
+            <div class="form-group">
+                <label>Payment Method</label>
+                <select id="addMoneyMethod">
+                    <option value="bank">Bank Transfer</option>
+                    <option value="card">Debit/Credit Card</option>
+                    <option value="ussd">USSD Transfer</option>
+                </select>
+            </div>
+            <button class="add-money-btn" onclick="addMoneyToWallet()">Add Money</button>
+        </div>
+    </div>
+
+    <!-- Individual Menu Item Modal -->
+    <div class="item-modal" id="itemModal" onclick="closeItemModal(event)">
+        <div class="item-modal-content" onclick="event.stopPropagation()">
+            <button class="close-item-modal" onclick="closeItemModalDirect()"><i class="fas fa-times"></i></button>
+            <img src="" alt="" class="item-modal-image" id="modalItemImage">
+            <div class="item-modal-body">
+                <div class="item-modal-header">
+                    <h2 class="item-modal-title" id="modalItemName">Item Name</h2>
+                    <span class="item-modal-price" id="modalItemPrice">₦0</span>
+                </div>
+                <p class="item-modal-description" id="modalItemDescription">Description</p>
+                <div class="item-modal-details">
+                    <div class="item-detail">
+                        <i class="fas fa-clock"></i>
+                        <span>15-20 min</span>
+                    </div>
+                    <div class="item-detail">
+                        <i class="fas fa-fire"></i>
+                        <span>Hot & Fresh</span>
+                    </div>
+                    <div class="item-detail">
+                        <i class="fas fa-star"></i>
+                        <span>Best Seller</span>
+                    </div>
+                </div>
+                <div class="quantity-selector">
+                    <label>Quantity:</label>
+                    <div class="quantity-controls">
+                        <button class="qty-btn" onclick="changeModalQty(-1)">-</button>
+                        <span class="qty-value" id="modalQty">1</span>
+                        <button class="qty-btn" onclick="changeModalQty(1)">+</button>
+                    </div>
+                </div>
+                <div class="item-modal-footer">
+                    <button class="add-to-cart-btn" id="modalAddBtn" onclick="addFromModal()">Add to Cart - ₦0</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">Item added to cart!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

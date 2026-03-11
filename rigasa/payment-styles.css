@@ -1,0 +1,651 @@
+/* ============================================
+   WALLET & PAYMENT STYLES
+   ============================================ */
+
+/* Order Type Selection */
+.order-type-selection {
+    margin-bottom: 20px;
+}
+
+.order-type-selection h3 {
+    font-size: 1rem;
+    color: var(--text-light);
+    margin-bottom: 12px;
+}
+
+.order-type-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.order-type-card {
+    background: var(--gray);
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: var(--transition);
+}
+
+.order-type-card:hover {
+    border-color: var(--primary);
+}
+
+.order-type-card.active {
+    border-color: var(--primary);
+    background: rgba(227, 24, 55, 0.1);
+}
+
+.order-type-card i {
+    font-size: 1.5rem;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.order-type-card span {
+    display: block;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.order-type-card small {
+    font-size: 0.8rem;
+    color: var(--text-light);
+}
+
+/* Cart Preview */
+.cart-preview {
+    background: var(--gray);
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.cart-preview h3 {
+    font-size: 0.95rem;
+    color: var(--dark);
+    margin-bottom: 10px;
+}
+
+.cart-preview-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #ddd;
+    font-size: 0.9rem;
+}
+
+.cart-preview-item:last-child {
+    border-bottom: none;
+}
+
+.cart-preview-item span:first-child {
+    color: var(--text);
+}
+
+.cart-preview-item span:last-child {
+    font-weight: 600;
+    color: var(--primary);
+}
+
+/* Wallet Section */
+.wallet-section {
+    background: var(--gray);
+    padding: 80px 20px;
+}
+
+.wallet-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto 30px;
+}
+
+.wallet-header h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--dark);
+}
+
+.add-wallet-btn {
+    background: var(--primary);
+    color: var(--light);
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition);
+}
+
+.add-wallet-btn:hover {
+    background: var(--primary-dark);
+}
+
+.wallet-card-main {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 40px;
+    border-radius: 20px;
+    color: var(--light);
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+}
+
+.wallet-balance-display {
+    margin-bottom: 25px;
+}
+
+.wallet-label {
+    display: block;
+    font-size: 1rem;
+    opacity: 0.9;
+    margin-bottom: 10px;
+}
+
+.wallet-amount {
+    font-size: 3rem;
+    font-weight: 800;
+}
+
+.wallet-actions-main {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.wallet-action-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: var(--light);
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition);
+}
+
+.wallet-action-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Payment Modal */
+.payment-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3000;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+}
+
+.payment-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.payment-modal-content {
+    background: var(--light);
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.close-payment {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    background: var(--gray);
+    border-radius: 50%;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.close-payment:hover {
+    background: var(--primary);
+    color: var(--light);
+}
+
+.payment-modal-content h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--dark);
+}
+
+.payment-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.payment-option-card {
+    background: var(--gray);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 3px solid transparent;
+}
+
+.payment-option-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-3px);
+}
+
+.payment-option-card i {
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.payment-option-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+    color: var(--dark);
+}
+
+.payment-option-card p {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-bottom: 10px;
+}
+
+.wallet-balance-mini {
+    display: inline-block;
+    background: var(--primary);
+    color: var(--light);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.payment-summary {
+    background: var(--gray);
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+.payment-summary h3 {
+    margin-bottom: 20px;
+    color: var(--dark);
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.summary-row.total {
+    border-bottom: none;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--primary);
+    padding-top: 15px;
+}
+
+.confirm-payment-btn {
+    width: 100%;
+    background: var(--primary);
+    color: var(--light);
+    padding: 15px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 1rem;
+    margin-top: 20px;
+    transition: var(--transition);
+}
+
+.confirm-payment-btn:hover {
+    background: var(--primary-dark);
+}
+
+/* Add Money Modal */
+.add-money-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3500;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+}
+
+.add-money-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.add-money-content {
+    background: var(--light);
+    padding: 35px;
+    border-radius: 20px;
+    max-width: 450px;
+    width: 90%;
+    position: relative;
+}
+
+.close-add-money {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 35px;
+    height: 35px;
+    background: var(--gray);
+    border-radius: 50%;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.close-add-money:hover {
+    background: var(--primary);
+    color: var(--light);
+}
+
+.add-money-content h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: var(--dark);
+}
+
+.quick-amounts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.quick-amounts button {
+    background: var(--gray);
+    border: none;
+    padding: 12px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+    color: var(--dark);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.quick-amounts button:hover {
+    background: var(--primary);
+    color: var(--light);
+}
+
+.add-money-content .form-group {
+    margin-bottom: 20px;
+}
+
+.add-money-content .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--dark);
+}
+
+.add-money-content .form-group input,
+.add-money-content .form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid var(--gray);
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.add-money-content .form-group input:focus,
+.add-money-content .form-group select:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.add-money-btn {
+    width: 100%;
+    background: var(--primary);
+    color: var(--light);
+    padding: 15px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.add-money-btn:hover {
+    background: var(--primary-dark);
+}
+
+/* Login Button */
+.login-btn {
+    background: transparent;
+    color: var(--primary);
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 2px solid var(--primary);
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.login-btn:hover {
+    background: var(--primary);
+    color: var(--light);
+}
+
+/* Individual Menu Item Modal */
+.item-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3000;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+}
+
+.item-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.item-modal-content {
+    background: var(--light);
+    border-radius: 20px;
+    max-width: 500px;
+    width: 90%;
+    overflow: hidden;
+    position: relative;
+}
+
+.item-modal-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.item-modal-body {
+    padding: 25px;
+}
+
+.item-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.item-modal-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--dark);
+}
+
+.item-modal-price {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.item-modal-description {
+    color: var(--text-light);
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.item-modal-details {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.item-detail {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.item-detail i {
+    color: var(--primary);
+}
+
+.quantity-selector {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.quantity-selector label {
+    font-weight: 600;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.qty-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--gray);
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.qty-btn:hover {
+    background: var(--primary);
+    color: var(--light);
+}
+
+.qty-value {
+    font-size: 1.3rem;
+    font-weight: 600;
+    min-width: 40px;
+    text-align: center;
+}
+
+.item-modal-footer {
+    display: flex;
+    gap: 15px;
+}
+
+.add-to-cart-btn {
+    flex: 1;
+    background: var(--primary);
+    color: var(--light);
+    padding: 15px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.add-to-cart-btn:hover {
+    background: var(--primary-dark);
+}
+
+.close-item-modal {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 40px;
+    height: 40px;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.close-item-modal:hover {
+    background: var(--primary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .payment-options {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-amounts {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .wallet-amount {
+        font-size: 2.5rem;
+    }
+}
